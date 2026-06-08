@@ -1,5 +1,6 @@
 import streamlit as st
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import random
 import time
 
@@ -110,10 +111,10 @@ def get_bot_response(user_input):
         return "Streamlit is a Python framework used to create interactive web applications with very simple code."
 
     elif user in ["time", "current time", "what time is it"]:
-        return f"The current time is {datetime.now().strftime('%I:%M:%S %p')}."
+        return f"The current time is {datetime.now(ZoneInfo("Asia/Karachi")).strftime('%I:%M:%S %p')}."
 
     elif user in ["date", "today date", "what is the date"]:
-        return f"Today's date is {datetime.now().strftime('%d %B %Y')}."
+        return f"Today's date is {datetime.now(ZoneInfo("Asia/Karachi")).strftime('%d %B %Y')}."
 
     elif user in ["tell me a joke", "joke", "make me laugh"]:
         return random.choice(jokes)
